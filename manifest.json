@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "SurMeaning — Lyrics Meaning",
+  "version": "1.4.0",
+  "description": "Real-time synced Hindi, Telugu, Tamil, Malayalam & English song lyrics with instant English / Telugu (తెలుగు) meanings.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SurMeaning — Hindi Lyrics Meaning",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://lrclib.net/*",
+    "https://api.lyrics.ovh/*",
+    "https://translate.googleapis.com/*",
+    "https://inputtools.google.com/*",
+    "https://api.mymemory.translated.net/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://open.spotify.com/*",
+    "https://www.youtube.com/*",
+    "https://music.youtube.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://open.spotify.com/*",
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "shared/glossary.js",
+        "shared/utils.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "overlay.css",
+        "icons/*"
+      ],
+      "matches": [
+        "https://open.spotify.com/*",
+        "https://www.youtube.com/*",
+        "https://music.youtube.com/*"
+      ]
+    }
+  ]
+}

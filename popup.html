@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SurMeaning — Hindi Lyrics Meaning</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">सुर</div>
+        <div>
+          <h1>SurMeaning</h1>
+          <p class="subtitle">English & తెలుగు Lyrics Meaning</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable / Disable extension">
+        <input type="checkbox" id="toggle-enabled" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="card now-playing" id="now-playing-card">
+      <div class="np-label" id="np-site">Status</div>
+      <div class="np-title" id="np-title">Open Spotify or YouTube</div>
+      <div class="np-sub" id="np-sub">Play any Hindi, Tamil, Malayalam, or English song for live lyrics & simple meanings.</div>
+      <div class="np-actions">
+        <button class="btn btn-primary" id="btn-toggle-overlay" disabled>Show Overlay</button>
+        <a class="btn btn-ghost" href="https://open.spotify.com/" target="_blank" rel="noreferrer">Spotify</a>
+        <a class="btn btn-ghost" href="https://music.youtube.com/" target="_blank" rel="noreferrer">YT Music</a>
+      </div>
+    </section>
+
+    <section class="card quick-lang">
+      <div class="quick-lang-title">Meaning Language (One Click)</div>
+      <div class="quick-lang-btns">
+        <button class="quick-pill active" id="quick-lang-en" type="button">English</button>
+        <button class="quick-pill" id="quick-lang-te" type="button">తెలుగు (Telugu)</button>
+      </div>
+    </section>
+
+    <section class="card settings">
+      <div class="field">
+        <label for="target-lang">Hindi / Telugu / Tamil / Malayalam / other →</label>
+        <select id="target-lang">
+          <option value="en">English</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="ml">Malayalam (മലയാളം)</option>
+          <option value="kn">Kannada (ಕನ್ನಡ)</option>
+          <option value="bn">Bengali (বাংলা)</option>
+          <option value="mr">Marathi (मराठी)</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="english-target-lang">English songs → show meaning in</label>
+        <select id="english-target-lang">
+          <option value="en_explain">Simple Meaning (Plain English / Quick Pick)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="ta">Tamil (தமிழ்)</option>
+          <option value="te">Telugu (తెలుగు)</option>
+          <option value="ml">Malayalam (മലയാളം)</option>
+          <option value="kn">Kannada (ಕನ್ನಡ)</option>
+          <option value="bn">Bengali (বাংলা)</option>
+          <option value="mr">Marathi (मराठी)</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+        </select>
+      </div>
+
+      <label class="check-row">
+        <span>Show Romanized lyrics (Hinglish/Tanglish)</span>
+        <input type="checkbox" id="opt-roman" checked />
+      </label>
+
+      <label class="check-row">
+        <span>Show poetic word meanings</span>
+        <input type="checkbox" id="opt-glossary" checked />
+      </label>
+
+      <label class="check-row">
+        <span>Auto-open panel on Spotify / YT Music</span>
+        <input type="checkbox" id="opt-autoshow" checked />
+      </label>
+
+      <div class="field">
+        <label for="gemini-key">Gemini API Key <span class="opt-tag">Optional • AI Mode</span></label>
+        <input type="password" id="gemini-key" placeholder="AIza... for poetic meaning & Hinglish" />
+        <p class="hint">Free mode works out of the box! Adding a free Gemini key unlocks poetic song summaries & sharper Hinglish understanding.</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-save">Save Preferences</button>
+        <button class="btn btn-ghost" id="btn-clear-cache">Clear Cache</button>
+      </div>
+      <div class="status-msg" id="status-msg"></div>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
